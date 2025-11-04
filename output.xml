@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.11.4 on win32)" generated="2025-10-08T16:32:15.343867" rpa="false" schemaversion="5">
+<suite id="s1" name="Test" source="C:\Users\Khadija\Desktop\Robot Framework\test.robot">
+<test id="s1-t1" name="Authentifciation utilisateur" line="24">
+<kw name="Ouvrir Naviguateur" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-08T16:32:15.656652" level="INFO">Opening browser 'Chrome' to base url 'https://demo.applitools.com/'.</msg>
+<arg>url=https://demo.applitools.com/</arg>
+<arg>browser=Chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-08T16:32:15.655624" elapsed="1.961207"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-08T16:32:17.616831" elapsed="0.032057"/>
+</kw>
+<status status="PASS" start="2025-10-08T16:32:15.655624" elapsed="1.993264"/>
+</kw>
+<kw name="GIVEN L'utilisateur est sur la page de connexion">
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2025-10-08T16:32:17.668676" level="INFO">Current page contains element '//a[@id="log-in"]'.</msg>
+<arg>locator=${Xpath.bouton_signin}</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2025-10-08T16:32:17.650892" elapsed="0.017784"/>
+</kw>
+<status status="PASS" start="2025-10-08T16:32:17.649908" elapsed="0.018768"/>
+</kw>
+<kw name="WHEN Il saisit un nom d'utilisateur et un mot de passe valides">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-08T16:32:17.668676" level="INFO">Typing text 'Amine' into text field '//input[@id='username']'.</msg>
+<arg>locator=//input[@id='username']</arg>
+<arg>text=${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T16:32:17.668676" elapsed="0.132131"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-10-08T16:32:20.802813" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-10-08T16:32:17.800807" elapsed="3.002006"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-08T16:32:20.802813" level="INFO">Typing text 'Amine135' into text field '//input[@placeholder='Enter your password']'.</msg>
+<arg>locator=//input[@placeholder='Enter your password']</arg>
+<arg>text=${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T16:32:20.802813" elapsed="0.090484"/>
+</kw>
+<status status="PASS" start="2025-10-08T16:32:17.668676" elapsed="3.224621"/>
+</kw>
+<kw name="AND il clique sur le checkbox &quot;remember me&quot; et le bouton signin">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-10-08T16:32:20.893297" level="INFO">Clicking element '//input[@type="checkbox"]'.</msg>
+<arg>locator=${Xpath.checkbox}</arg>
+<arg>modifier=False</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T16:32:20.893297" elapsed="0.092879"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-10-08T16:32:23.986557" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-10-08T16:32:20.986176" elapsed="3.000381"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-10-08T16:32:23.986557" level="INFO">Clicking element '//a[@id="log-in"]'.</msg>
+<arg>locator=${Xpath.bouton_signin}</arg>
+<arg>modifier=False</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T16:32:23.986557" elapsed="0.388290"/>
+</kw>
+<status status="PASS" start="2025-10-08T16:32:20.893297" elapsed="3.481550"/>
+</kw>
+<kw name="THEN Il est redirigé vers la page d'accueil">
+<kw name="Get Location" owner="SeleniumLibrary">
+<msg time="2025-10-08T16:32:24.389396" level="INFO">${url_pagelogin} = https://demo.applitools.com/app.html</msg>
+<var>${url_pagelogin}</var>
+<doc>Returns the current browser window URL.</doc>
+<status status="PASS" start="2025-10-08T16:32:24.374847" elapsed="0.014549"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-10-08T16:32:24.390391" level="INFO">https://demo.applitools.com/app.html</msg>
+<arg>${url_pagelogin}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-10-08T16:32:24.389396" elapsed="0.000995"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>container=${url_pagelogin}</arg>
+<arg>item=app.html</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2025-10-08T16:32:24.390391" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2025-10-08T16:32:24.374847" elapsed="0.016545"/>
+</kw>
+<kw name="Fermer Naviguateur avec Capture ecran" type="TEARDOWN">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-10-08T16:32:24.637170" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="image_dashboard.png"&gt;&lt;img src="image_dashboard.png" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>filename=image_dashboard.png</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-10-08T16:32:24.392400" elapsed="0.244770"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-10-08T16:32:24.637170" elapsed="2.198084"/>
+</kw>
+<status status="PASS" start="2025-10-08T16:32:24.391392" elapsed="2.444888"/>
+</kw>
+<doc>Ce cas de test vérifie la connexion d'utilisateur</doc>
+<tag>TXRAY-001</tag>
+<status status="PASS" start="2025-10-08T16:32:15.654649" elapsed="11.182628"/>
+</test>
+<test id="s1-t2" name="Verification de la balance" line="38">
+<kw name="Ouvrir Naviguateur" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-08T16:32:26.844178" level="INFO">Opening browser 'Chrome' to base url 'https://demo.applitools.com/'.</msg>
+<arg>url=https://demo.applitools.com/</arg>
+<arg>browser=Chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-08T16:32:26.843182" elapsed="1.958364"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-08T16:32:28.801546" elapsed="0.054578"/>
+</kw>
+<status status="PASS" start="2025-10-08T16:32:26.842141" elapsed="2.013983"/>
+</kw>
+<kw name="GIVEN l'utilisateur est sur la page Dashboard">
+<kw name="Login">
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2025-10-08T16:32:28.874968" level="INFO">Current page contains element '//a[@id="log-in"]'.</msg>
+<arg>locator=${Xpath.bouton_signin}</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2025-10-08T16:32:28.861123" elapsed="0.013845"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-08T16:32:28.874968" level="INFO">Typing text 'khadija' into text field '//input[@id='username']'.</msg>
+<arg>locator=//input[@id='username']</arg>
+<arg>text=${user_name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T16:32:28.874968" elapsed="0.135841"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-10-08T16:32:32.011336" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-10-08T16:32:29.010809" elapsed="3.000527"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-08T16:32:32.011336" level="INFO">Typing text '1234' into text field '//input[@placeholder='Enter your password']'.</msg>
+<arg>locator=//input[@placeholder='Enter your password']</arg>
+<arg>text=${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T16:32:32.011336" elapsed="0.102263"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-10-08T16:32:32.114596" level="INFO">Clicking element '//input[@type="checkbox"]'.</msg>
+<arg>locator=${Xpath.checkbox}</arg>
+<arg>modifier=False</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T16:32:32.113599" elapsed="0.068739"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-10-08T16:32:35.183249" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-10-08T16:32:32.182338" elapsed="3.000911"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-10-08T16:32:35.183249" level="INFO">Clicking element '//a[@id="log-in"]'.</msg>
+<arg>locator=${Xpath.bouton_signin}</arg>
+<arg>modifier=False</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T16:32:35.183249" elapsed="0.355169"/>
+</kw>
+<kw name="Get Location" owner="SeleniumLibrary">
+<msg time="2025-10-08T16:32:35.555945" level="INFO">${url_pagelogin} = https://demo.applitools.com/app.html</msg>
+<var>${url_pagelogin}</var>
+<doc>Returns the current browser window URL.</doc>
+<status status="PASS" start="2025-10-08T16:32:35.538418" elapsed="0.017527"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-10-08T16:32:35.556945" level="INFO">https://demo.applitools.com/app.html</msg>
+<arg>${url_pagelogin}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-10-08T16:32:35.556945" elapsed="0.000000"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>container=${url_pagelogin}</arg>
+<arg>item=app.html</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2025-10-08T16:32:35.556945" elapsed="0.000000"/>
+</kw>
+<arg>user_name=khadija</arg>
+<arg>password=1234</arg>
+<status status="PASS" start="2025-10-08T16:32:28.860123" elapsed="6.696822"/>
+</kw>
+<status status="PASS" start="2025-10-08T16:32:28.859130" elapsed="6.697815"/>
+</kw>
+<kw name="WHEN il récupére la valeur &quot;Total_Balance&quot;">
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2025-10-08T16:32:35.584943" level="INFO">${total_balance} = $350</msg>
+<var>${total_balance}</var>
+<arg>locator=${Xpath.total_balance}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T16:32:35.557944" elapsed="0.026999"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-10-08T16:32:35.585944" level="INFO">$350</msg>
+<arg>message=${total_balance}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-10-08T16:32:35.584943" elapsed="0.001001"/>
+</kw>
+<kw name="Set Global Variable" owner="BuiltIn">
+<msg time="2025-10-08T16:32:35.586944" level="INFO">${input_total_balance} = $350</msg>
+<arg>${input_total_balance}</arg>
+<arg>${total_balance}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<status status="PASS" start="2025-10-08T16:32:35.585944" elapsed="0.001000"/>
+</kw>
+<status status="PASS" start="2025-10-08T16:32:35.557944" elapsed="0.029000"/>
+</kw>
+<kw name="THEN La valeur est égale a 350">
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>first=${input_total_balance}</arg>
+<arg>second=$350</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-10-08T16:32:35.586944" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2025-10-08T16:32:35.586944" elapsed="0.001000"/>
+</kw>
+<kw name="Fermer Naviguateur avec Capture ecran" type="TEARDOWN">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-10-08T16:32:35.836467" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="image_dashboard.png"&gt;&lt;img src="image_dashboard.png" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>filename=image_dashboard.png</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-10-08T16:32:35.588958" elapsed="0.247509"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-10-08T16:32:35.836467" elapsed="2.156851"/>
+</kw>
+<status status="PASS" start="2025-10-08T16:32:35.587944" elapsed="2.406648"/>
+</kw>
+<doc>ce test vérifie le montant de la balance de l'utilisateur X</doc>
+<tag>TXRAY002</tag>
+<status status="PASS" start="2025-10-08T16:32:26.840277" elapsed="11.154830"/>
+</test>
+<status status="PASS" start="2025-10-08T16:32:15.343867" elapsed="22.651980"/>
+</suite>
+<statistics>
+<total>
+<stat pass="2" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="1" fail="0" skip="0">TXRAY-001</stat>
+<stat pass="1" fail="0" skip="0">TXRAY002</stat>
+</tag>
+<suite>
+<stat name="Test" id="s1" pass="2" fail="0" skip="0">Test</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2025-10-08T16:32:15.652651" level="ERROR">Error in file 'C:\Users\Khadija\Desktop\Robot Framework\test.robot' on line 3: Resource file '\\fichier.txt' does not exist.</msg>
+</errors>
+</robot>

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.11.4 on win32)" generated="2025-09-22T21:02:31.013372" rpa="false" schemaversion="5">
+<suite id="s1" name="Search" source="C:\Users\Khadija\Desktop\Robot Framework\Projet Automatisation RBF\pages\search.robot">
+<test id="s1-t1" name="Verifier la naviguation à la page &quot;Search&quot; depuis la page d'accueil" line="14">
+<kw name="Ouvrir Naviguateur" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-09-22T21:02:31.377524" level="INFO">Opening browser 'Chrome' to base url 'https://tutorialsninja.com/demo'.</msg>
+<arg>url=https://tutorialsninja.com/demo</arg>
+<arg>browser=Chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-09-22T21:02:31.376523" elapsed="18.893234"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-09-22T21:02:50.270759" elapsed="0.054189"/>
+</kw>
+<status status="PASS" start="2025-09-22T21:02:31.374526" elapsed="18.950422"/>
+</kw>
+<kw name="Given L'utilisateur est sur la page d'accueil">
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2025-09-22T21:02:50.358500" level="INFO">Current page contains element '//div[@id='content']'.</msg>
+<arg>locator=${page_accueil}</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2025-09-22T21:02:50.326948" elapsed="0.031552"/>
+</kw>
+<status status="PASS" start="2025-09-22T21:02:50.325949" elapsed="0.032551"/>
+</kw>
+<kw name="When il clique sur l'icône de recherche">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-09-22T21:02:50.361508" level="INFO">Clicking button '//button[@class='btn btn-default btn-lg']'.</msg>
+<arg>locator=//button[@class='btn btn-default btn-lg']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-22T21:02:50.360509" elapsed="0.698765"/>
+</kw>
+<status status="PASS" start="2025-09-22T21:02:50.359525" elapsed="0.699749"/>
+</kw>
+<kw name="Then l'utilisateur est redirigé vers la page &quot;&quot;Search&quot;&quot;">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-22T21:02:51.061271" level="INFO">Typing text 'iMAC' into text field '//input[@id='input-search']'.</msg>
+<arg>locator=//input[@id='input-search']</arg>
+<arg>text=${productname}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-22T21:02:51.061271" elapsed="0.123007"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-09-22T21:02:51.184278" level="INFO">Clicking element '//input[@id='button-search']'.</msg>
+<arg>locator=//input[@id='button-search']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-22T21:02:51.184278" elapsed="6.077139"/>
+</kw>
+<status status="PASS" start="2025-09-22T21:02:51.061271" elapsed="6.200146"/>
+</kw>
+<kw name="And l'url de le page contient le nom &quot;&quot;/Search&quot;&quot;">
+<kw name="Get Location" owner="SeleniumLibrary">
+<msg time="2025-09-22T21:02:57.272417" level="INFO">${search} = https://tutorialsninja.com/demo/index.php?route=product/search&amp;search=iMAC</msg>
+<var>${search}</var>
+<doc>Returns the current browser window URL.</doc>
+<status status="PASS" start="2025-09-22T21:02:57.263412" elapsed="0.009998"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-09-22T21:02:57.274412" level="INFO">https://tutorialsninja.com/demo/index.php?route=product/search&amp;search=iMAC</msg>
+<arg>${search}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-09-22T21:02:57.273410" elapsed="0.001002"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>container=${search}</arg>
+<arg>item=/search</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2025-09-22T21:02:57.274412" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2025-09-22T21:02:57.262412" elapsed="0.012999"/>
+</kw>
+<kw name="Fermer Naviguateur avec Capture ecran" type="TEARDOWN">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-09-22T21:02:57.414212" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="image_dashboard.png"&gt;&lt;img src="image_dashboard.png" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>filename=image_dashboard.png</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-09-22T21:02:57.276415" elapsed="0.137797"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-09-22T21:02:57.414212" elapsed="2.332234"/>
+</kw>
+<status status="PASS" start="2025-09-22T21:02:57.275411" elapsed="2.471035"/>
+</kw>
+<doc>ce test verifier search</doc>
+<tag>RBF004</tag>
+<status status="PASS" start="2025-09-22T21:02:31.373526" elapsed="28.373922"/>
+</test>
+<status status="PASS" start="2025-09-22T21:02:31.015363" elapsed="28.733783"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="1" fail="0" skip="0">RBF004</stat>
+</tag>
+<suite>
+<stat name="Search" id="s1" pass="1" fail="0" skip="0">Search</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
